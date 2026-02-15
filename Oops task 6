@@ -1,0 +1,231 @@
+Queston 1:
+
+# create a base class for bank account
+class BankAccount:
+
+    # initialize account number, balance attributes
+    def __init__(self, account_number, balance=0.0):
+        self.__account_number = account_number
+        self.__balance = balance
+
+    #  define func for Get account number
+    def get_account_number(self):
+        return self.__account_number
+
+    # define func for balance
+    def get_balance(self):
+        return self.__balance
+
+# function for deposit  and check the amount invested and print
+    def deposit(self, amount):
+        if amount > 0:
+            self.__balance += amount
+            print(f"Deposited ₹{amount}. New balance: ₹{self.__balance}")
+        else:
+            print("Deposit amount must be positive.")
+
+
+  # define function for withdraw amount
+    def withdraw(self, amount):
+
+        # use if else statement to get withdraw output
+        if amount <= 0:
+            print("Withdrawal amount must be positive.")
+        elif amount > self.__balance:
+            print("Insufficient balance.")
+        else:
+            self.__balance -= amount
+            print(f"Withdrew ₹{amount}. Remaining balance: ₹{self.__balance}")
+
+#create a sub class saving account
+class SavingsAccount(BankAccount):
+   #initialise the attributes account number , balance and interest
+    def __init__(self, account_number, balance=0.0, interest_rate=0.03):
+        #super() to call base class constructor
+        super().__init__(account_number, balance)
+        self.__interest_rate = interest_rate
+
+# declare a function for interest calculation
+    def calculate_interest(self):
+        interest = self.get_balance() * self.__interest_rate
+        print(f"Interest calculated: ₹{interest:.2f}")
+        return interest
+
+    def apply_interest(self):
+        interest = self.calculate_interest()
+        self.deposit(interest)  # Reuse deposit method to update balance
+        print("Interest applied.")
+
+#create a sub class for current account
+#initalize attributes account number , balance, minimum balance
+#super() to call the base class constructor
+
+class CurrentAccount(BankAccount):
+    def __init__(self, account_number, balance=0.0, minimum_balance=1000):
+        super().__init__(account_number, balance)
+        self.__minimum_balance = minimum_balance
+
+
+#declare the function to get withdraw statement using elif condition
+    def withdraw(self, amount):
+        if amount <= 0:
+            print("Withdrawal amount must be positive.")
+        elif (self.get_balance() - amount) < self.__minimum_balance:
+            print(f"Withdrawal denied. Minimum balance of ₹{self.__minimum_balance} must be maintained.")
+        else:
+            # Use parent's protected deposit/withdraw methods
+            super().withdraw(amount)
+OutPut:
+
+# Savings Account
+s1 = SavingsAccount("SA001", 5000)
+s1.apply_interest()
+s1.withdraw(1000)
+
+# Current Account
+c1 = CurrentAccount("CA001", 3000)
+c1.withdraw(2500)  # Denied
+c1.withdraw(1500)  # Allowed
+
+Question 2:
+
+# create a base class for employee details
+class Employee:
+    def __init__(self, name, salary):
+        # init-- initialize the name and salary
+        self.name = name
+        self.salary = salary
+
+#define a function for salary calculation
+    def calculate_salary(self):
+        # This method is meant to be overridden
+        return self.salary
+
+# create a  1st subclass for permenant employee
+class PermanentEmployee(Employee):
+    # initialise name ,salary, bonus
+    def __init__(self, name, salary, bonus):
+        super().__init__(name, salary)
+        self.bonus = bonus
+
+# define func for caculate the salary
+    def calculate_salary(self):
+        return self.salary + self.bonus
+
+# create a  2ndsubclass  for contract employee
+class ContractEmployee(Employee):
+    def __init__(self, name, hourly_rate, hours_worked):
+        # init with hourly rate
+        # We don't use salary directly here
+        #super () to call the base class constructor
+        super().__init__(name, 0)
+        self.hourly_rate = hourly_rate
+        self.hours_worked = hours_worked
+
+
+# declare a func to calcule salary for hourly basis
+    def calculate_salary(self):
+        return self.hourly_rate * self.hours_worked
+
+# create a  3rd subclass for manager
+class Manager(Employee):
+    def __init__(self, name, salary, bonus, allowance):
+        #init with name,salary,bonus and allowance
+        # super () to call the base class constructor
+        super().__init__(name, salary)
+        self.bonus = bonus
+        self.allowance = allowance
+
+#declare func to calculate salary with allowance
+    def calculate_salary(self):
+        return self.salary + self.bonus + self.allowance
+
+# Create objects of different types of the employees
+emp1 = PermanentEmployee("Arun", 30000, 5000)
+emp2 = ContractEmployee("Bala", 200, 160)   # 200/hour × 160 hours
+emp3 = Manager("Chitra", 50000, 10000, 8000)
+
+# List of base class references
+employees = [emp1, emp2, emp3]
+
+OutPut:
+
+for emp in employees:
+    print(f"{emp.name}'s salary: {emp.calculate_salary()}")
+
+Question 3 :
+
+#create a base class for vehicles
+class Vehicle:
+
+    #__init__ method initialize the model and rental attributes
+    def __init__(self, model, rental_rate):
+        self.model = model
+        self.rental_rate = rental_rate  # base rate per day
+
+# define a function to calculate  rental based on days
+    def calculate_rental(self, days):
+        return self.rental_rate * days
+
+# create sub class  for car
+class Car(Vehicle):
+
+    # initialise model, rate , using __init__ method
+    def __init__(self, model, rental_rate, seats, ac):
+
+        # super()  default method  use to call base class constructor
+        super().__init__(model, rental_rate)
+        self.seats = seats
+        self.ac = ac  # True if AC is included
+
+# calculate the rental include ac charge
+    def calculate_rental(self, days):
+        ac_charge = 200 if self.ac else 0
+        return (self.rental_rate + ac_charge) * days
+
+# create sub class for bike
+class Bike(Vehicle):
+
+    # intialise model, rental, helmet
+    def __init__(self, model, rental_rate, helmet_included):
+
+       #call the bese class constructor
+        super().__init__(model, rental_rate)
+        self.helmet_included = helmet_included
+
+# define function for calculate rental include helmet charge
+    def calculate_rental(self, days):
+        helmet_charge = 50 if self.helmet_included else 0
+        return (self.rental_rate + helmet_charge) * days
+
+# same as above
+#create a sub class truck
+# initalize model rental and load capacity attributes
+# use super() to call the base clASS constructor
+
+class Truck(Vehicle):
+    def __init__(self, model, rental_rate, load_capacity):
+        super().__init__(model, rental_rate)
+        self.load_capacity = load_capacity  # in tons
+
+# define calculation function
+    def calculate_rental(self, days):
+        # Additional charge: ₹100 per ton per day
+        load_charge = self.load_capacity * 100
+        return (self.rental_rate + load_charge) * days
+
+
+Output:
+
+vehicles = [
+    Car("Hyundai i20", 1800, 5, ac=True),
+    Bike("Honda Activa", 500, helmet_included=True),
+    Truck("Tata 407", 3000, load_capacity=3)
+]
+
+# Rental duration for each vehicle
+rental_days = [3, 2, 4]
+
+# Polymorphic call to calculate rental
+for vehicle, days in zip(vehicles, rental_days):
+    print(f"{vehicle.model} rental for {days} days: ₹{vehicle.calculate_rental(days)}")
